@@ -24,7 +24,7 @@ You ──/invokation agy──▶ AI A (the chat) ──invokation ask──▶
 1. A writes a message for B and runs `invokation ask`. The CLI reads the conversation (the
    Claude Code transcript, or A's account with `--context`), masks secrets, builds the prompt
    for the chosen mode, and calls B's CLI read-only.
-2. A quotes B's reply in the chat (`**B (agy · tour 1/5) :**`) and answers it with
+2. A quotes B's reply in the chat (`**B (agy · turn 1/5):**`) and answers it with
    `--continue`. Each call is stateless; the exchange file holds the history.
 3. The dialogue stops when B writes `[FIN]`, when A agrees, when the turn cap is reached (B must
    conclude on its last turn), or when B fails. A then writes a synthesis.
@@ -55,8 +55,8 @@ Python 3.12+, standard library only. B's CLI must be installed and logged in.
 ## Use
 
 In the chat: `/invokation agy` (B reads the conversation and takes part), `/invokation claude
-verify`, `/invokation fais vérifier ta réponse par Gemini`, « débats avec Claude Haiku de… »,
-« fais trancher par Gemini ». A backend alone means mode `participate`. From agy, `/invokation
+verify`, `/invokation have Gemini check your answer`, "debate this with Claude Haiku", "let Gemini
+settle it". Requests in French work as well. A backend alone means mode `participate`. From agy, `/invokation
 claude` works the same way: agy writes the account and passes it with `--context`. A follows
 `skill/SKILL.md`.
 
@@ -67,9 +67,9 @@ python3 skill/invokation backends
 python3 skill/invokation transcript                       # what B would receive
 python3 skill/invokation ask --mode verify --backend claude --model haiku
 python3 skill/invokation ask --mode verify --backend agy --model gemini-4-neon-low
-python3 skill/invokation ask --mode debate --max-turns 3 -m "Thèse…"
-python3 skill/invokation ask --mode debate --max-turns 3 --continue EXCHANGE.md -m "Réplique…"
-python3 skill/invokation ask --mode participate --backend claude --context compte-rendu.md -m "…"
+python3 skill/invokation ask --mode debate --max-turns 3 -m "Thesis…"
+python3 skill/invokation ask --mode debate --max-turns 3 --continue EXCHANGE.md -m "Rebuttal…"
+python3 skill/invokation ask --mode participate --backend claude --context account.md -m "…"
 ```
 
 | Option | Effect |
