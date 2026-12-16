@@ -125,3 +125,7 @@ Tests use fake `agy` / `gemini` / `claude` binaries (`tests/fakes/`); no real AI
 
 `docs/index.html` is a single static page (no dependencies), served by GitHub Pages from `/docs`.
 Its dialogues are illustrative; headers, turns, `[FIN]` and masking follow the real CLI.
+
+## License
+
+[MIT](LICENSE)
