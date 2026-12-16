@@ -1,0 +1,22 @@
+{
+  "gemini": {
+    "command": ["gemini", "-p", "Réponds à la demande transmise sur l'entrée standard."],
+    "model_args": ["-m", "{model}"],
+    "read_args": ["--approval-mode", "plan"],
+    "noread_args": ["--skip-trust"]
+  },
+  "claude": {
+    "command": ["claude", "-p", "--no-session-persistence"],
+    "model_args": ["--model", "{model}"],
+    "read_args": ["--tools", "Read,Grep,Glob"],
+    "noread_args": ["--tools", ""]
+  },
+  "agy": {
+    "command": ["agy", "--input-format", "stream-json", "--output-format", "stream-json",
+                "--mode", "plan", "--sandbox", "-p="],
+    "model_args": ["--model", "{model}"],
+    "read_args": [],
+    "noread_args": [],
+    "protocol": "agy-stream-json"
+  }
+}

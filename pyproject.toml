@@ -1,0 +1,15 @@
+# Ruff configuration only: invokation has no build or runtime dependency.
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+# tests/support.py puts skill/ on sys.path, so it must be imported before invokation.
+known-first-party = ["invokation"]
+section-order = ["future", "standard-library", "test-support", "third-party", "first-party", "local-folder"]
+
+[tool.ruff.lint.isort.sections]
+"test-support" = ["support"]

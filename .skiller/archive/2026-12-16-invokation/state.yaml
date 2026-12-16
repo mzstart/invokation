@@ -1,0 +1,17 @@
+slug: "invokation"
+playbook: "feature" # feature | bugfix | migration | refactor | discovery
+promoted_from: null
+auto: false
+branch: "feat/invokation"
+issue: null # GitHub issue number when github issue sync is enabled
+domain: null # blueprint domain this change attaches to | none (explicitly no domain) | null (no blueprint / not applicable)
+phase: "done" # spec | gate1 | investigate (discovery) | build | review | gate2 | archive | done
+current_slice: null
+slice_attempts: 0
+review_iteration: 1
+gates:
+  gate1_approved: true
+  gate2_approved: true
+started_at: "2026-12-16T18:46:51+01:00" # set once at creation, never updated
+timebox: null # optional budget for the whole change (e.g. "2h", "1d"); shown against elapsed time on resume
+updated_at: "2026-12-16T22:27:00+01:00"

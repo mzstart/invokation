@@ -1,0 +1,31 @@
+# Skiller Project Configuration
+version: 1
+project: "invokation"
+base_branch: "main"
+
+# Local mode: keep Skiller files out of Git (excluded via .git/info/exclude, never staged or committed)
+local: false
+
+# Dialogue & spec language (code & symbols always remain in English)
+user_language: "fr"
+
+# Verification commands used by Prove It Works and skiller-review (set to "" or null if not applicable)
+commands:
+  test: "python3 -m unittest discover -s tests -v"
+  lint: "ruff check . && ruff format --check ."
+  typecheck: ""
+  build: ""
+
+# Bounded loop limits (anti-infinite-loop guardrails)
+limits:
+  max_slice_attempts: 3
+  max_review_iterations: 2
+  quickfix_max_files: 3
+
+# Optional GitHub integration
+github:
+  enabled: false
+  repo: ""
+  # Issue sync: /skiller-spec opens (or updates) one GitHub issue per change at Gate 1,
+  # /skiller-pr links it with "Closes #N". Defaults to `enabled` when omitted.
+  issues: false

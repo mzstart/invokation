@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>invokation : faites entrer une seconde IA dans la conversation</title>
+<meta name="description" content="Skill /invokation pour Claude Code et Antigravity (agy) : une seconde IA lit la conversation, participe, débat, tranche ou vérifie, et les deux IA se répondent dans le chat.">
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #171d24;
+    --panel-2: #1e252e;
+    --line: #2b3440;
+    --text: #e6e9ee;
+    --muted: #9aa5b4;
+    --a: #6cb6ff;
+    --a-bg: #16263a;
+    --b: #f0b35a;
+    --b-bg: #2e2416;
+    --user-bg: #232b35;
+    --ok: #7bd88f;
+    --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); }
+  a { color: var(--a); }
+  code { font-family: var(--mono); font-size: .88em; background: var(--panel-2); padding: .1em .35em; border-radius: 4px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+  h2 { font-size: 1.7rem; }
+  .lead { color: var(--muted); max-width: 760px; }
+
+  /* Hero */
+  header { padding: 72px 0 56px; }
+  .brand { font-family: var(--mono); color: var(--b); font-size: .95rem; letter-spacing: .04em; }
+  header h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: .3em 0 .4em; }
+  header h1 span { color: var(--a); }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); text-decoration: none; background: var(--panel); font-weight: 600; }
+  .btn.primary { background: var(--a); color: #0b1520; border-color: var(--a); }
+  .btn:hover { filter: brightness(1.1); }
+
+  /* Flow */
+  .flow { display: flex; align-items: stretch; gap: 0; margin-top: 44px; flex-wrap: wrap; }
+  .node { flex: 1 1 180px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .node b { display: block; font-size: .95rem; }
+  .node small { color: var(--muted); font-size: .82rem; }
+  .node.a { border-color: var(--a); }
+  .node.b { border-color: var(--b); }
+  .node.cli { font-family: var(--mono); }
+  .arrow { flex: 0 0 44px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.3rem; }
+  @media (max-width: 760px) { .arrow { flex-basis: 100%; height: 28px; transform: rotate(90deg); } }
+
+  /* Simulation */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 14px; }
+  .tab { font: inherit; font-size: .9rem; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+  .tab[aria-selected="true"] { background: var(--b); color: #1d1406; border-color: var(--b); font-weight: 700; }
+  .scenario-desc { color: var(--muted); min-height: 3.2em; margin: 0 0 14px; }
+  .scenario-desc strong { color: var(--text); }
+  .sim { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .sim { grid-template-columns: 1fr; } }
+  .window { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel-2); font-size: .85rem; color: var(--muted); }
+  .dots { display: flex; gap: 6px; margin-right: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: #3a4452; display: block; }
+  .chat { height: 560px; overflow-y: auto; padding: 18px 16px 26px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 92%; padding: 10px 14px; border-radius: 10px; animation: in .28s ease-out; overflow-wrap: anywhere; }
+  .msg .who { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .02em; margin-bottom: 4px; }
+  .msg.user { align-self: flex-end; background: var(--user-bg); }
+  .msg.user .who { color: var(--muted); }
+  .msg.a { background: var(--a-bg); border-left: 3px solid var(--a); }
+  .msg.a .who { color: var(--a); }
+  .msg.atob { background: var(--a-bg); border-left: 3px solid var(--a); }
+  .msg.atob .who { color: var(--a); }
+  .msg.b { background: var(--b-bg); border-left: 3px solid var(--b); margin-left: 22px; }
+  .msg.b .who { color: var(--b); }
+  .msg.synth { background: #18261d; border-left: 3px solid var(--ok); }
+  .msg.synth .who { color: var(--ok); }
+  .term { font-family: var(--mono); font-size: .78rem; color: var(--muted); background: #0b0f13; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; animation: in .28s ease-out; }
+  .term .cmd { color: var(--text); }
+  .term .fin { color: var(--ok); }
+  .typing { align-self: flex-start; margin-left: 22px; color: var(--b); font-size: .85rem; font-style: italic; }
+  .typing::after { content: "…"; animation: blink 1s steps(2) infinite; }
+  .end { align-self: center; color: var(--muted); font-size: .82rem; padding-top: 6px; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  .controls { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line); background: var(--panel-2); flex-wrap: wrap; }
+  .controls button, .controls select { font: inherit; font-size: .85rem; cursor: pointer; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+  .controls button.main { background: var(--a); color: #0b1520; border-color: var(--a); font-weight: 700; min-width: 96px; }
+  .controls .progress { margin-left: auto; color: var(--muted); font-size: .8rem; }
+  .side { display: flex; flex-direction: column; gap: 16px; }
+  .side .window pre { margin: 0; padding: 14px; font: .76rem/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: #cdd5df; }
+  .side .cmdbox pre { color: var(--text); }
+  .side .promptbox pre { height: 400px; overflow-y: auto; }
+  @media (max-width: 900px) { .side .promptbox pre { height: 300px; } }
+  .hl-mask { color: #ff8f8f; font-weight: 700; }
+  .hl-head { color: var(--b); }
+  .hl-turn { color: var(--ok); }
+  .note { font-size: .82rem; color: var(--muted); margin-top: 12px; }
+
+  /* Cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 24px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .card h3 { font-size: 1.05rem; }
+  .card h3 code { font-size: .85rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+  .card .ex { display: block; margin-top: 10px; font-family: var(--mono); font-size: .8rem; color: var(--b); }
+  pre.block { background: #0b0f13; border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; font: .85rem/1.6 var(--mono); }
+  pre.block .c { color: var(--muted); }
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: .88rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .msg, .term { animation: none; }
+    .typing::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand">/invokation</div>
+  <h1>Faites entrer une <span>seconde IA</span> dans la conversation.</h1>
+  <p class="lead">Vous discutez avec une IA (A : Claude Code, Antigravity…). Vous tapez <code>/invokation agy</code>. Une IA B lit la conversation, donne son avis, débat, tranche ou vérifie. Puis A et B se répondent directement dans le chat, tour par tour, jusqu'à tomber d'accord. Vous regardez, et A conclut par une synthèse.</p>
+  <div class="cta">
+    <a class="btn primary" href="#simulation">Voir la simulation</a>
+    <a class="btn" href="https://github.com/mzstart/invokation">Code sur GitHub</a>
+  </div>
+
+  <div class="flow" aria-label="Fonctionnement">
+    <div class="node"><b>Vous</b><small>tapez <code>/invokation agy</code> dans le chat</small></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node a"><b>IA A, celle du chat</b><small>Claude Code, agy ou une autre IA : écrit à B, cite ses réponses, lui répond</small></div>
+    <div class="arrow" aria-hidden="true">⇄</div>
+    <div class="node cli"><b>invokation ask</b><small>masque les secrets, garde l'échange, compte les tours</small></div>
+    <div class="arrow" aria-hidden="true">⇄</div>
+    <div class="node b"><b>IA B, l'invitée</b><small>agy, Claude, Gemini ou tout CLI déclaré, éventuellement le même modèle que A</small></div>
+  </div>
+</header>
+
+<section id="simulation">
+  <div class="wrap">
+    <h2>Simulation</h2>
+    <p class="lead">Choisissez un scénario et regardez le dialogue se dérouler. À droite : la commande que A lance et un extrait de ce que B reçoit réellement, construit comme le fait le CLI.</p>
+
+    <div class="tabs" role="tablist" aria-label="Scénarios" id="tabs"></div>
+    <p class="scenario-desc" id="desc"></p>
+
+    <div class="sim">
+      <div class="window">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="host">Claude Code</span></div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="controls">
+          <button class="main" id="play" type="button">▶ Lecture</button>
+          <button id="next" type="button">Étape suivante</button>
+          <button id="restart" type="button">Recommencer</button>
+          <label for="speed" style="font-size:.85rem;color:var(--muted)">Vitesse</label>
+          <select id="speed">
+            <option value="0.6">0,5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+          <span class="progress" id="progress"></span>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="window cmdbox">
+          <div class="bar">Commande lancée par A</div>
+          <pre id="cmd">Aucune pour l'instant.</pre>
+        </div>
+        <div class="window promptbox">
+          <div class="bar">Ce que B reçoit (extrait)</div>
+          <pre id="prompt">Rien n'a encore été envoyé à B.</pre>
+        </div>
+      </div>
+    </div>
+    <p class="note">Les dialogues sont des exemples illustratifs. Le format (en-têtes <code>[invokation]</code>, tours, <code>[FIN]</code>, masquage) est celui du vrai CLI.</p>
+  </div>
+</section>
+
+<section id="modes">
+  <div class="wrap">
+    <h2>Quatre modes</h2>
+    <p class="lead">Sans mode précisé, B participe. Le mode change la consigne envoyée à B, et le dialogue fonctionne pareil dans les quatre.</p>
+    <div class="grid">
+      <div class="card"><h3>Participer <code>participate</code></h3><p>B lit la conversation et apporte son point de vue : il complète, nuance ou contredit.</p><span class="ex">/invokation agy</span></div>
+      <div class="card"><h3>Débattre <code>debate</code></h3><p>B cherche les failles de la position de A et défend la sienne, tour après tour.</p><span class="ex">/invokation claude débattre en 3 tours</span></div>
+      <div class="card"><h3>Trancher <code>arbitrate</code></h3><p>B examine les options et finit par une ligne « Verdict : » explicite.</p><span class="ex">/invokation agy trancher</span></div>
+      <div class="card"><h3>Vérifier <code>verify</code></h3><p>B contrôle la dernière réponse de A : « Verdict : correct », « partiellement correct » ou « incorrect ».</p><span class="ex">/invokation claude vérifier</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="stop">
+  <div class="wrap">
+    <h2>Quand le dialogue s'arrête</h2>
+    <p class="lead">Vous ne répondez à rien entre les tours. A continue tant que l'échange apporte quelque chose, et s'arrête dans l'un de ces cas :</p>
+    <div class="grid">
+      <div class="card"><h3>B écrit <code>[FIN]</code></h3><p>B est d'accord et n'a plus rien de neuf. Le CLI retire la ligne et l'annonce.</p></div>
+      <div class="card"><h3>A est d'accord</h3><p>A n'a plus d'objection : il le dit et passe à la synthèse.</p></div>
+      <div class="card"><h3>Plafond atteint</h3><p>5 réponses de B par défaut, ou « en N tours ». Au dernier tour, B doit conclure : accords, désaccords, et pourquoi.</p></div>
+      <div class="card"><h3>Échec</h3><p>CLI absent, délai dépassé, erreur de B : A le dit tel quel, sans inventer de réponse.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <h2>Sécurité</h2>
+    <div class="grid">
+      <div class="card"><h3>B n'écrit jamais</h3><p>Par défaut, B tourne dans un dossier vide et temporaire, avec ses outils coupés quand son CLI le permet, en mode plan ou bac à sable sinon.</p></div>
+      <div class="card"><h3>Lecture seulement sur demande</h3><p>Avec <code>--read</code>, B peut lire le dossier courant, sans jamais pouvoir y écrire.</p></div>
+      <div class="card"><h3>Secrets masqués</h3><p>Clés d'API, jetons, clés privées et valeurs de type <code>password=</code> deviennent <code>[REDACTED]</code> avant l'envoi, et leur nombre est affiché.</p></div>
+      <div class="card"><h3>Tout reste chez vous</h3><p>Chaque échange est enregistré en Markdown dans <code>~/.local/share/invokation/</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Installation</h2>
+    <p class="lead">Python 3.12 ou plus, bibliothèque standard uniquement. Le CLI de B doit être installé et connecté.</p>
+<pre class="block"><span class="c"># cloner le dépôt</span>
+git clone https://github.com/mzstart/invokation.git && cd invokation
+
+<span class="c"># Claude Code</span>
+ln -s "$PWD/skill" ~/.claude/skills/invokation
+
+<span class="c"># Antigravity (agy)</span>
+ln -s "$PWD/skill" ~/.gemini/config/skills/invokation
+
+<span class="c"># vérifier les IA B disponibles</span>
+python3 skill/invokation backends</pre>
+    <p class="note">B par défaut : <code>agy</code>, ou la variable <code>INVOKATION_BACKEND</code>. Vous pouvez ajouter votre propre IA B dans <code>~/.config/invokation/backends.json</code>. Tous les détails sont dans le <a href="https://github.com/mzstart/invokation#readme">README</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">invokation, un skill pour Claude Code, Antigravity et toute IA capable de lancer une commande. <a href="https://github.com/mzstart/invokation">Code source</a>.</div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const HEAD = {
+    participate: "Tu es l'IA B. On te fait intervenir dans une conversation entre un utilisateur et une autre IA, l'IA A. Lis la conversation ci-dessous, puis réponds au message que A t'adresse à la fin.\n\nApporte ton propre point de vue : complète, nuance ou contredis ce qui a été dit quand c'est justifié. […]",
+    debate: "Tu es l'IA B. On te fait intervenir dans une conversation entre un utilisateur et une autre IA, l'IA A, pour débattre. Lis la conversation ci-dessous, puis la position que A défend dans son message à la fin.\n\nDébats sérieusement : reconnais ce qui est juste, mais cherche les points faibles […]",
+    arbitrate: "Tu es l'IA B. On te fait intervenir dans une conversation entre un utilisateur et une autre IA, l'IA A, pour trancher une question. […]\n\nExamine les options et les arguments en présence […]. Termine par une ligne qui commence par « Verdict : » […]",
+    verify: "Tu es l'IA B. On te fait intervenir dans une conversation entre un utilisateur et une autre IA, l'IA A, pour vérifier une réponse de A. Par défaut, vérifie la dernière réponse de A […]\n\nCommence ta réponse par une de ces trois lignes : « Verdict : correct », « Verdict : partiellement correct » ou « Verdict : incorrect ». […]"
+  };
+  const DIALOGUE = "A pourra te répondre, et le dialogue continuera. Si tu es d'accord avec A et que tu n'as plus rien de neuf à apporter, termine ta réponse par une ligne qui contient seulement `[FIN]`.";
+  const FINAL = "C'est ton dernier tour dans cet échange. Réponds au dernier message de A, puis conclus : dis clairement sur quels points tu es d'accord avec A, sur quels points tu maintiens ta position, et pourquoi.";
+
+  // Each scenario: the conversation before /invokation (what B reads), then the steps shown in the chat.
+  const SCENARIOS = [
+    {
+      id: "participate", label: "Participer", host: "Claude Code", b: "agy", mode: "participate", max: 5,
+      desc: "<strong>Claude Code invite agy.</strong> L'utilisateur pense qu'une liste Python vide vaut True. Sans mode précisé, agy participe. Il est d'accord et le signale avec <code>[FIN]</code>.",
+      convo: [
+        ["user", "Je pense qu'une liste Python vide est évaluée à True dans un if, puisque la liste existe."],
+        ["a", "Non : une liste vide est « falsy ». `if []:` n'exécute pas son bloc. C'est la longueur qui compte, pas l'existence de l'objet."]
+      ],
+      steps: [
+        { t: "user", text: "/invokation agy" },
+        { t: "a", text: "J'invite agy à donner son avis (mode par défaut : participer)." },
+        { t: "atob", text: "L'utilisateur pense qu'une liste vide vaut True dans un `if`, parce qu'elle existe. Je lui ai répondu que non. Qu'en penses-tu ?" },
+        { t: "run", args: "--mode participate --backend agy --message-file message.md", file: "20261216-214500-participate-agy.md", secrets: 0 },
+        { t: "b", fin: true, text: "Je rejoins A : `bool([])` vaut `False`. Python évalue un objet avec `__bool__`, ou à défaut `__len__`, et une liste de longueur 0 est fausse.\n\nUne nuance utile : `if ma_liste:` répond à « la liste a-t-elle des éléments ? ». Pour savoir si la variable a une valeur, c'est `if ma_liste is not None:`. Ce sont deux questions différentes." },
+        { t: "synth", text: "agy confirme : une liste vide est fausse dans un `if`. Il ajoute une distinction utile entre « vide » (`if not ma_liste`) et « absente » (`if ma_liste is None`). Aucun désaccord." }
+      ]
+    },
+    {
+      id: "debate", label: "Débattre en 3 tours", host: "Antigravity (agy)", b: "claude", mode: "debate", max: 3, account: true,
+      desc: "<strong>agy invite Claude pour un débat en 3 tours.</strong> Hors de Claude Code, A rédige lui-même un compte rendu de la conversation (<code>--context</code>). Au 3<sup>e</sup> tour, le CLI demande à B de conclure.",
+      convo: [
+        ["account", "L'utilisateur soutient que les tabulations sont meilleures que les espaces pour indenter du Python. A défend cette position : un caractère par niveau, largeur réglable par chacun, meilleure accessibilité."]
+      ],
+      steps: [
+        { t: "user", text: "/invokation claude débattre en 3 tours : les tabulations sont meilleures que les espaces pour indenter du Python." },
+        { t: "a", text: "Je ne suis pas dans Claude Code : je rédige un compte rendu de notre conversation et je le passe avec `--context`. Plafond : 3 tours." },
+        { t: "atob", text: "Je défends les tabulations : un caractère égale un niveau, chacun règle la largeur affichée, et c'est plus accessible pour les personnes malvoyantes qui ont besoin d'une indentation large." },
+        { t: "run", args: "--mode debate --backend claude --max-turns 3 --context context.md --message-file message_1.md", file: "20261216-215159-debate-claude.md", secrets: 0 },
+        { t: "b", text: "L'argument d'accessibilité est solide, je le reconnais. Mais en Python, l'indentation fait partie de la syntaxe : la PEP 8 recommande 4 espaces, Python 3 refuse un mélange ambigu (`TabError`), et les formateurs courants (Black, Ruff) produisent des espaces. Sur un projet partagé, aller contre l'écosystème a un coût réel." },
+        { t: "atob", text: "Le `TabError` ne gêne pas un projet qui utilise les tabulations de façon cohérente. Et un `.editorconfig` impose le choix à toute l'équipe." },
+        { t: "run", args: "--mode debate --backend claude --max-turns 3 --context context.md --continue ~/.local/share/invokation/20261216-215159-debate-claude.md --message-file message_2.md", file: "20261216-215159-debate-claude.md", secrets: 0 },
+        { t: "b", text: "D'accord : la cohérence compte plus que le caractère choisi, et `.editorconfig` règle la question des éditeurs. Reste que les contributions extérieures, le code copié depuis la documentation et les outils de revue supposent des espaces. Les tabulations créent de la friction à chaque frontière du projet." },
+        { t: "atob", text: "Je concède pour les projets ouverts. Je maintiens que pour un projet personnel, ou une équipe qui en a besoin pour l'accessibilité, les tabulations restent un bon choix." },
+        { t: "run", args: "--mode debate --backend claude --max-turns 3 --context context.md --continue ~/.local/share/invokation/20261216-215159-debate-claude.md --message-file message_3.md", file: "20261216-215159-debate-claude.md", secrets: 0 },
+        { t: "b", text: "Dernier tour, je conclus.\n\n**D'accord avec A :** l'accessibilité est un vrai argument, et la cohérence au sein d'un projet compte plus que le caractère choisi.\n\n**Je maintiens :** pour du Python partagé ou publié, les espaces restent le meilleur choix par défaut, parce que tout l'écosystème les suppose.\n\n**Pourquoi :** le coût des tabulations se paie aux frontières du projet, pas à l'intérieur." },
+        { t: "synth", text: "Après 3 tours, nous sommes d'accord sur l'accessibilité et sur la primauté de la cohérence. Désaccord restant : Claude préfère les espaces par défaut pour du code partagé, et je garde les tabulations comme option légitime pour un projet personnel. Échange enregistré dans `20261216-215159-debate-claude.md`." }
+      ]
+    },
+    {
+      id: "arbitrate", label: "Trancher", host: "Claude Code", b: "agy", mode: "arbitrate", max: 5,
+      desc: "<strong>Claude Code demande à agy de trancher.</strong> SQLite ou PostgreSQL pour une petite appli ? B finit par un « Verdict : » explicite, et A se range à ses arguments.",
+      convo: [
+        ["user", "Pour notre appli de réservation (un seul serveur, une cinquantaine d'utilisateurs), on hésite entre SQLite et PostgreSQL."],
+        ["a", "Les deux tiennent la route. SQLite : aucune administration, un fichier à sauvegarder. PostgreSQL : écritures concurrentes, montée en charge, offres d'hébergement. Je pencherais pour PostgreSQL par prudence."]
+      ],
+      steps: [
+        { t: "user", text: "/invokation agy trancher" },
+        { t: "atob", text: "Tranche entre SQLite et PostgreSQL pour cette appli : un serveur, environ 50 utilisateurs, surtout des lectures, des réservations ponctuelles." },
+        { t: "run", args: "--mode arbitrate --backend agy --message-file message.md", file: "20261216-160210-arbitrate-agy.md", secrets: 0 },
+        { t: "b", fin: true, text: "À cette échelle, la concurrence en écriture n'est pas un problème : SQLite en mode WAL absorbe sans peine quelques écritures par seconde. Le vrai coût de PostgreSQL, c'est l'exploitation : un service à surveiller, à mettre à jour et à sauvegarder. PostgreSQL deviendra utile avec plusieurs serveurs d'application ou des écritures massives.\n\nVerdict : SQLite en mode WAL, avec une sauvegarde quotidienne du fichier. À revoir si l'appli passe sur plusieurs serveurs." },
+        { t: "synth", text: "agy tranche pour SQLite, et ses arguments me convainquent : ma prudence ne répondait à aucun besoin réel à cette échelle. Je retiens sa condition de bascule : plusieurs serveurs d'application, alors PostgreSQL." }
+      ]
+    },
+    {
+      id: "verify", label: "Vérifier (même modèle)", host: "Claude Code", b: "claude", mode: "verify", max: 5,
+      desc: "<strong>Claude fait vérifier sa réponse par une autre instance de Claude.</strong> Au premier appel en mode vérifier, aucun message n'est nécessaire : B contrôle la dernière réponse de A.",
+      convo: [
+        ["user", "Quelle est la capitale de l'Australie ?"],
+        ["a", "La capitale de l'Australie est Sydney."]
+      ],
+      steps: [
+        { t: "user", text: "/invokation claude vérifier" },
+        { t: "a", text: "Je fais vérifier ma dernière réponse par une autre instance de Claude." },
+        { t: "run", args: "--mode verify --backend claude", file: "20261216-160655-verify-claude.md", secrets: 0, nomsg: true },
+        { t: "b", text: "Verdict : incorrect\n\n1. Sydney est la plus grande ville d'Australie, pas sa capitale. **Correction :** la capitale est Canberra, choisie comme compromis entre Sydney et Melbourne." },
+        { t: "a", text: "B a raison, je me suis trompé. Je n'ai rien à objecter : le dialogue s'arrête là." },
+        { t: "synth", text: "Correction : la capitale de l'Australie est **Canberra**, pas Sydney. B a relevé l'erreur dès le premier tour." }
+      ]
+    },
+    {
+      id: "secrets", label: "Secrets masqués", host: "Claude Code", b: "agy", mode: "verify", max: 5,
+      desc: "<strong>Un <code>.env</code> a été collé dans le chat.</strong> Avant l'envoi, le CLI remplace le mot de passe et la clé d'API par <code>[REDACTED]</code>. Regardez le panneau de droite : agy ne les voit jamais.",
+      convo: [
+        ["user", "Mon script ne trouve pas le mot de passe. Voici mon .env :\nDB_HOST=db.local\nDB_PASSWORD=Xk9pL2mQr7\nOPENAI_API_KEY=sk-proj-4f9a8b7c6d5e4f3a2b1c"],
+        ["a", "Ton `.env` est bien formé. Le problème vient sûrement du script : `load_dotenv()` doit être appelé avant de lire `os.environ[\"DB_PASSWORD\"]`."]
+      ],
+      steps: [
+        { t: "user", text: "/invokation agy vérifier" },
+        { t: "a", text: "Je fais vérifier ma réponse par agy. Les secrets du `.env` seront masqués avant l'envoi." },
+        { t: "run", args: "--mode verify --backend agy", file: "20261216-161230-verify-agy.md", secrets: 2, nomsg: true },
+        { t: "b", text: "Verdict : correct\n\nAucun problème trouvé. Sans `load_dotenv()` avant la lecture de `os.environ`, les variables du `.env` ne sont pas chargées. Les valeurs du `.env` me sont parvenues masquées, mais elles ne sont pas nécessaires pour vérifier ce point." },
+        { t: "a", text: "Nous sommes d'accord, je m'arrête là." },
+        { t: "synth", text: "agy confirme le diagnostic : appeler `load_dotenv()` avant de lire les variables. Il n'a vu ni le mot de passe ni la clé d'API (2 secrets masqués)." }
+      ]
+    },
+    {
+      id: "read", label: "Lecture du dossier", host: "Claude Code", b: "claude", mode: "verify", max: 5, read: true,
+      desc: "<strong>B a le droit de lire le dossier, en lecture seule (<code>--read</code>).</strong> Il relit le code et trouve le cas que A avait oublié, sans pouvoir rien modifier.",
+      convo: [
+        ["user", "J'ai écrit `moyenne()` dans stats.py, tu peux la relire ?"],
+        ["a", "Elle a l'air correcte : elle additionne les valeurs et divise par leur nombre."]
+      ],
+      steps: [
+        { t: "user", text: "/invokation claude vérifier, il peut lire le dossier" },
+        { t: "a", text: "B pourra lire le dossier courant, en lecture seule (`--read`). Il ne peut rien modifier." },
+        { t: "atob", text: "Vérifie `moyenne()` dans `stats.py`, que j'ai jugée correcte." },
+        { t: "run", args: "--mode verify --backend claude --read --message-file message.md", file: "20261216-162001-verify-claude.md", secrets: 0 },
+        { t: "b", text: "Verdict : incorrect\n\n1. `stats.py`, ligne 4 : `return sum(valeurs) / len(valeurs)` lève `ZeroDivisionError` si la liste est vide. **Correction :** tester `if not valeurs:` et lever une `ValueError` explicite.\n2. `test_stats.py` ne couvre pas le cas de la liste vide. **Correction :** ajouter ce test." },
+        { t: "a", text: "Bien vu, je n'avais pas pensé à la liste vide. D'accord sur les deux points." },
+        { t: "synth", text: "`moyenne([])` plante. Correctif : une `ValueError` explicite, plus un test du cas vide. B a lu `stats.py` et `test_stats.py` sans rien modifier." }
+      ]
+    }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const chat = $("chat"), playBtn = $("play"), progress = $("progress");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const SECRET_RE = /\bsk-[A-Za-z0-9_\-]{16,}|(\b[\w-]*(?:password|passwd|secret|token|api[_-]?key|apikey)\b\s*[:=]\s*)(?!\[REDACTED\])([^\s,;]+)/gi;
+  const redact = (s) => s.replace(SECRET_RE, (m, key) => key ? key + "[REDACTED]" : "[REDACTED]");
+
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const md = (s) => esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\n/g, "<br>");
+
+  let sc, i, turn, history, timer, playing = false;
+
+  function hostName() { return sc.host.startsWith("Antigravity") ? "agy" : "Claude"; }
+
+  function buildPrompt(step) {
+    const closing = turn >= sc.max ? FINAL : DIALOGUE;
+    let ctx;
+    if (sc.account) {
+      ctx = "### Compte rendu de la conversation, rédigé par A\n\n" + sc.convo.map(([, t]) => t).join("\n\n");
+    } else {
+      ctx = sc.convo.map(([r, t]) => (r === "user" ? "### Utilisateur\n\n" : "### A (" + hostName() + ")\n\n") + t).join("\n\n");
+    }
+    const parts = [HEAD[sc.mode], "Tour " + turn + " sur " + sc.max + " au plus.\n\n" + closing,
+      "## Conversation entre l'utilisateur et l'IA A\n\n" + ctx];
+    if (history.length) {
+      parts.push("## Échange précédent entre A et toi (B)\n\n" + history.map(([who, n, t]) =>
+        "### " + who + " — tour " + n + "\n\n" + (t.length > 160 ? t.slice(0, 160) + "…" : t)).join("\n\n"));
+    }
+    const msg = step.nomsg ? null : lastAtoB();
+    if (msg) parts.push("## Message de A pour toi\n\n" + msg);
+    return redact(parts.join("\n\n"));
+  }
+
+  function lastAtoB() {
+    for (let k = i - 1; k >= 0; k--) if (sc.steps[k].t === "atob") return sc.steps[k].text;
+    return null;
+  }
+
+  function highlight(text) {
+    return esc(text)
+      .replace(/\[REDACTED\]/g, '<span class="hl-mask">[REDACTED]</span>')
+      .replace(/^(#{2,3} .*)$/gm, '<span class="hl-head">$1</span>')
+      .replace(/^(Tour \d+ sur \d+ au plus\.)$/m, '<span class="hl-turn">$1</span>');
+  }
+
+  function add(el) {
+    chat.appendChild(el);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function bubble(cls, who, html) {
+    const d = document.createElement("div");
+    d.className = "msg " + cls;
+    d.innerHTML = '<span class="who">' + esc(who) + "</span>" + html;
+    add(d);
+  }
+
+  function term(html) {
+    const d = document.createElement("div");
+    d.className = "term";
+    d.innerHTML = html;
+    add(d);
+  }
+
+  function render(step) {
+    const hostLabel = "A · " + (sc.account ? "agy" : "Claude Code");
+    switch (step.t) {
+      case "user": bubble("user", "Vous", md(step.text)); break;
+      case "a": bubble("a", hostLabel, md(step.text)); break;
+      case "atob": {
+        bubble("atob", "A → B (" + sc.b + ")", md(step.text));
+        history.push(["A", turn, step.text]);
+        break;
+      }
+      case "run": {
+        const cmd = "python3 skill/invokation ask " + step.args;
+        $("cmd").textContent = "$ " + cmd + (sc.read ? "\n\n# B (claude) n'a que Read, Grep et Glob : aucune écriture." : "");
+        $("prompt").innerHTML = highlight(buildPrompt(step));
+        term('<span class="cmd">$ invokation ask ' + esc(step.args.replace(/~\/\.local\/share\/invokation\//, "…/")) + "</span>");
+        break;
+      }
+      case "b": {
+        const head = "[invokation] backend : " + sc.b + " · modèle : - · mode : " + sc.mode + " · " + lastRun().secrets + " secret(s) masqué(s) · tour " + turn + "/" + sc.max +
+          "\n[invokation] échange : ~/.local/share/invokation/" + lastRun().file +
+          (step.fin ? '\n<span class="fin">[invokation] B a mis fin au dialogue ([FIN]).</span>' : "");
+        term(head);
+        bubble("b", "B (" + sc.b + " · tour " + turn + "/" + sc.max + ")", md(step.text));
+        history.push(["B", turn, step.text]);
+        turn += 1;
+        break;
+      }
+      case "synth": bubble("synth", "Synthèse de A", md(step.text)); break;
+    }
+  }
+
+  function lastRun() {
+    for (let k = i; k >= 0; k--) if (sc.steps[k].t === "run") return sc.steps[k];
+    return { secrets: 0, file: "" };
+  }
+
+  function updateProgress() {
+    progress.textContent = "Étape " + Math.min(i, sc.steps.length) + " / " + sc.steps.length;
+    $("next").disabled = i >= sc.steps.length;
+  }
+
+  function finish() {
+    stop();
+    const d = document.createElement("div");
+    d.className = "end";
+    d.textContent = "Fin du scénario.";
+    add(d);
+    playBtn.textContent = "↺ Rejouer";
+  }
+
+  function step() {
+    if (i >= sc.steps.length) return;
+    const s = sc.steps[i];
+    removeTyping();
+    render(s);
+    i += 1;
+    updateProgress();
+    if (i >= sc.steps.length) finish();
+  }
+
+  function speed() { return parseFloat($("speed").value) || 1; }
+
+  function delayFor(s) {
+    const len = (s.text || s.args || "").length;
+    const base = s.t === "run" ? 900 : s.t === "user" ? 700 : 1100;
+    return (base + Math.min(len * 22, 5200)) / speed();
+  }
+
+  function removeTyping() {
+    const t = chat.querySelector(".typing");
+    if (t) t.remove();
+  }
+
+  function schedule() {
+    if (!playing || i >= sc.steps.length) return;
+    const s = sc.steps[i];
+    const prev = i > 0 ? sc.steps[i - 1] : null;
+    const wait = prev ? delayFor(prev) : 300;
+    timer = setTimeout(() => {
+      if (s.t === "b" && !reduced) {
+        const t = document.createElement("div");
+        t.className = "typing";
+        t.textContent = sc.b + " écrit";
+        add(t);
+        timer = setTimeout(() => { step(); schedule(); }, 1400 / speed());
+      } else {
+        step();
+        schedule();
+      }
+    }, wait);
+  }
+
+  function play() {
+    if (i >= sc.steps.length) reset();
+    playing = true;
+    playBtn.textContent = "⏸ Pause";
+    schedule();
+  }
+
+  function stop() {
+    playing = false;
+    clearTimeout(timer);
+    playBtn.textContent = "▶ Lecture";
+  }
+
+  function reset() {
+    stop();
+    removeTyping();
+    chat.innerHTML = "";
+    i = 0; turn = 1; history = [];
+    $("cmd").textContent = "Aucune pour l'instant.";
+    $("prompt").textContent = "Rien n'a encore été envoyé à B.";
+    $("host").textContent = sc.host + " · IA A";
+    sc.convo.forEach(([role, text]) => {
+      if (role === "user") bubble("user", "Vous", md(text));
+      else if (role === "a") bubble("a", "A · " + sc.host, md(text));
+      else bubble("a", "A · " + sc.host, md("Nous discutons de ce sujet : " + text));
+    });
+    const sep = document.createElement("div");
+    sep.className = "end";
+    sep.textContent = "· · ·";
+    add(sep);
+    updateProgress();
+  }
+
+  function select(id) {
+    sc = SCENARIOS.find((s) => s.id === id);
+    document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.id === id)));
+    $("desc").innerHTML = sc.desc;
+    reset();
+  }
+
+  const tabs = $("tabs");
+  SCENARIOS.forEach((s) => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.type = "button"; b.setAttribute("role", "tab");
+    b.dataset.id = s.id; b.textContent = s.label;
+    b.addEventListener("click", () => { select(s.id); play(); });
+    tabs.appendChild(b);
+  });
+
+  playBtn.addEventListener("click", () => (playing ? stop() : play()));
+  $("next").addEventListener("click", () => { stop(); step(); });
+  $("restart").addEventListener("click", () => { reset(); play(); });
+  $("speed").addEventListener("change", () => { if (playing) { clearTimeout(timer); schedule(); } });
+
+  select("participate");
+
+  // Start playing when the simulation scrolls into view, once.
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); if (!playing && i === 0) play(); }
+    }, { threshold: 0.35 });
+    io.observe($("simulation"));
+  }
+})();
+</script>
+</body>
+</html>
