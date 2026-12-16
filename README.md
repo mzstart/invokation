@@ -11,7 +11,7 @@ transcript (messages and shortened tool calls); elsewhere A writes an account of
 `--context`. The exchange is saved as Markdown.
 
 **[Interactive demo →](https://mzstart.github.io/invokation/)**: six scenarios replayed in a
-simulated chat, with the command A runs and what B actually receives (in French).
+simulated chat, with the command A runs and what B actually receives.
 
 ## How it works
 
@@ -36,11 +36,11 @@ The design is recorded in [ADR-001](docs/adr/ADR-001-a-led-dialogue-through-a-st
 | You type | What happens |
 | :--- | :--- |
 | `/invokation agy` | agy reads the chat and gives its own view (mode `participate`); it adds a nuance, agrees, ends with `[FIN]` |
-| `/invokation claude débattre en 3 tours : tabs vs spaces` | From agy: agy writes an account (`--context`), debates Claude for 3 turns, then sums up agreements and disagreements |
-| `/invokation agy trancher` | agy weighs SQLite vs PostgreSQL and ends with `Verdict : SQLite…`; A adopts it or answers back |
-| `/invokation claude vérifier` | Another Claude instance checks A's last answer: `Verdict : incorrect`, with the correction |
+| `/invokation claude debate in 3 turns: tabs vs spaces` | From agy: agy writes an account (`--context`), debates Claude for 3 turns, then sums up agreements and disagreements |
+| `/invokation agy arbitrate` | agy weighs SQLite vs PostgreSQL and ends with `Verdict : SQLite…`; A adopts it or answers back |
+| `/invokation claude verify` | Another Claude instance checks A's last answer: `Verdict : incorrect`, with the correction |
 | A `.env` was pasted in the chat | `DB_PASSWORD=…` and `sk-…` keys reach B as `[REDACTED]`; the header shows `2 secret(s) masqué(s)` |
-| `/invokation claude vérifier, il peut lire le dossier` | `--read`: B reads the code with `Read,Grep,Glob` only and finds a missed edge case |
+| `/invokation claude verify, it can read the folder` | `--read`: B reads the code with `Read,Grep,Glob` only and finds a missed edge case |
 
 ## Install
 
@@ -124,7 +124,8 @@ Tests use fake `agy` / `gemini` / `claude` binaries (`tests/fakes/`); no real AI
 ## Demo site
 
 `docs/index.html` is a single static page (no dependencies), served by GitHub Pages from `/docs`.
-Its dialogues are illustrative; headers, turns, `[FIN]` and masking follow the real CLI.
+Its dialogues are illustrative; headers, turns, `[FIN]` and masking follow the real CLI. The CLI's
+messages and the instructions it sends to B are in French; the site shows them in English.
 
 ## License
 

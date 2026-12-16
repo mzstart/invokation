@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>invokation : faites entrer une seconde IA dans la conversation</title>
-<meta name="description" content="Skill /invokation pour Claude Code et Antigravity (agy) : une seconde IA lit la conversation, participe, débat, tranche ou vérifie, et les deux IA se répondent dans le chat.">
+<title>invokation: bring a second AI into the conversation</title>
+<meta name="description" content="/invokation skill for Claude Code and Antigravity (agy): a second AI reads the conversation, takes part, debates, settles or checks, and the two AIs answer each other in the chat.">
 <style>
   :root {
     --bg: #0f1419;
@@ -123,30 +123,30 @@
 
 <header class="wrap">
   <div class="brand">/invokation</div>
-  <h1>Faites entrer une <span>seconde IA</span> dans la conversation.</h1>
-  <p class="lead">Vous discutez avec une IA (A : Claude Code, Antigravity…). Vous tapez <code>/invokation agy</code>. Une IA B lit la conversation, donne son avis, débat, tranche ou vérifie. Puis A et B se répondent directement dans le chat, tour par tour, jusqu'à tomber d'accord. Vous regardez, et A conclut par une synthèse.</p>
+  <h1>Bring a <span>second AI</span> into the conversation.</h1>
+  <p class="lead">You are chatting with an AI (A: Claude Code, Antigravity…). You type <code>/invokation agy</code>. A second AI, B, reads the conversation and gives its view, debates, settles the question or checks the answer. Then A and B answer each other directly in the chat, turn by turn, until they agree. You watch, and A wraps up with a synthesis.</p>
   <div class="cta">
-    <a class="btn primary" href="#simulation">Voir la simulation</a>
-    <a class="btn" href="https://github.com/mzstart/invokation">Code sur GitHub</a>
+    <a class="btn primary" href="#simulation">Watch the simulation</a>
+    <a class="btn" href="https://github.com/mzstart/invokation">Code on GitHub</a>
   </div>
 
-  <div class="flow" aria-label="Fonctionnement">
-    <div class="node"><b>Vous</b><small>tapez <code>/invokation agy</code> dans le chat</small></div>
+  <div class="flow" aria-label="How it works">
+    <div class="node"><b>You</b><small>type <code>/invokation agy</code> in the chat</small></div>
     <div class="arrow" aria-hidden="true">→</div>
-    <div class="node a"><b>IA A, celle du chat</b><small>Claude Code, agy ou une autre IA : écrit à B, cite ses réponses, lui répond</small></div>
+    <div class="node a"><b>AI A, the chat's AI</b><small>Claude Code, agy or another AI: writes to B, quotes B's replies, answers them</small></div>
     <div class="arrow" aria-hidden="true">⇄</div>
-    <div class="node cli"><b>invokation ask</b><small>masque les secrets, garde l'échange, compte les tours</small></div>
+    <div class="node cli"><b>invokation ask</b><small>masks secrets, saves the exchange, counts turns</small></div>
     <div class="arrow" aria-hidden="true">⇄</div>
-    <div class="node b"><b>IA B, l'invitée</b><small>agy, Claude, Gemini ou tout CLI déclaré, éventuellement le même modèle que A</small></div>
+    <div class="node b"><b>AI B, the guest</b><small>agy, Claude, Gemini or any CLI you declare, even the same model as A</small></div>
   </div>
 </header>
 
 <section id="simulation">
   <div class="wrap">
     <h2>Simulation</h2>
-    <p class="lead">Choisissez un scénario et regardez le dialogue se dérouler. À droite : la commande que A lance et un extrait de ce que B reçoit réellement, construit comme le fait le CLI.</p>
+    <p class="lead">Pick a scenario and watch the dialogue unfold. On the right: the command A runs, and an excerpt of what B actually receives, built the way the CLI builds it.</p>
 
-    <div class="tabs" role="tablist" aria-label="Scénarios" id="tabs"></div>
+    <div class="tabs" role="tablist" aria-label="Scenarios" id="tabs"></div>
     <p class="scenario-desc" id="desc"></p>
 
     <div class="sim">
@@ -154,12 +154,12 @@
         <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="host">Claude Code</span></div>
         <div class="chat" id="chat" aria-live="polite"></div>
         <div class="controls">
-          <button class="main" id="play" type="button">▶ Lecture</button>
-          <button id="next" type="button">Étape suivante</button>
-          <button id="restart" type="button">Recommencer</button>
-          <label for="speed" style="font-size:.85rem;color:var(--muted)">Vitesse</label>
+          <button class="main" id="play" type="button">▶ Play</button>
+          <button id="next" type="button">Next step</button>
+          <button id="restart" type="button">Restart</button>
+          <label for="speed" style="font-size:.85rem;color:var(--muted)">Speed</label>
           <select id="speed">
-            <option value="0.6">0,5×</option>
+            <option value="0.6">0.5×</option>
             <option value="1" selected>1×</option>
             <option value="2">2×</option>
             <option value="4">4×</option>
@@ -170,62 +170,62 @@
 
       <div class="side">
         <div class="window cmdbox">
-          <div class="bar">Commande lancée par A</div>
-          <pre id="cmd">Aucune pour l'instant.</pre>
+          <div class="bar">Command run by A</div>
+          <pre id="cmd">None yet.</pre>
         </div>
         <div class="window promptbox">
-          <div class="bar">Ce que B reçoit (extrait)</div>
-          <pre id="prompt">Rien n'a encore été envoyé à B.</pre>
+          <div class="bar">What B receives (excerpt)</div>
+          <pre id="prompt">Nothing has been sent to B yet.</pre>
         </div>
       </div>
     </div>
-    <p class="note">Les dialogues sont des exemples illustratifs. Le format (en-têtes <code>[invokation]</code>, tours, <code>[FIN]</code>, masquage) est celui du vrai CLI.</p>
+    <p class="note">The dialogues are illustrative examples. The structure (<code>[invokation]</code> headers, turns, <code>[FIN]</code>, masking) is the real CLI's. The CLI's messages and the instructions it sends to B are in French today; they are shown here in English.</p>
   </div>
 </section>
 
 <section id="modes">
   <div class="wrap">
-    <h2>Quatre modes</h2>
-    <p class="lead">Sans mode précisé, B participe. Le mode change la consigne envoyée à B, et le dialogue fonctionne pareil dans les quatre.</p>
+    <h2>Four modes</h2>
+    <p class="lead">With no mode given, B takes part. The mode changes the instruction sent to B; the dialogue works the same way in all four.</p>
     <div class="grid">
-      <div class="card"><h3>Participer <code>participate</code></h3><p>B lit la conversation et apporte son point de vue : il complète, nuance ou contredit.</p><span class="ex">/invokation agy</span></div>
-      <div class="card"><h3>Débattre <code>debate</code></h3><p>B cherche les failles de la position de A et défend la sienne, tour après tour.</p><span class="ex">/invokation claude débattre en 3 tours</span></div>
-      <div class="card"><h3>Trancher <code>arbitrate</code></h3><p>B examine les options et finit par une ligne « Verdict : » explicite.</p><span class="ex">/invokation agy trancher</span></div>
-      <div class="card"><h3>Vérifier <code>verify</code></h3><p>B contrôle la dernière réponse de A : « Verdict : correct », « partiellement correct » ou « incorrect ».</p><span class="ex">/invokation claude vérifier</span></div>
+      <div class="card"><h3>Take part <code>participate</code></h3><p>B reads the conversation and brings its own view: it adds to, qualifies or contradicts what was said.</p><span class="ex">/invokation agy</span></div>
+      <div class="card"><h3>Debate <code>debate</code></h3><p>B looks for the weak points in A's position and defends its own, turn after turn.</p><span class="ex">/invokation claude debate in 3 turns</span></div>
+      <div class="card"><h3>Settle <code>arbitrate</code></h3><p>B weighs the options and ends with an explicit "Verdict:" line.</p><span class="ex">/invokation agy arbitrate</span></div>
+      <div class="card"><h3>Check <code>verify</code></h3><p>B checks A's last answer: "Verdict: correct", "partially correct" or "incorrect".</p><span class="ex">/invokation claude verify</span></div>
     </div>
   </div>
 </section>
 
 <section id="stop">
   <div class="wrap">
-    <h2>Quand le dialogue s'arrête</h2>
-    <p class="lead">Vous ne répondez à rien entre les tours. A continue tant que l'échange apporte quelque chose, et s'arrête dans l'un de ces cas :</p>
+    <h2>When the dialogue stops</h2>
+    <p class="lead">You answer nothing between turns. A keeps going while the exchange adds something, and stops in any of these cases:</p>
     <div class="grid">
-      <div class="card"><h3>B écrit <code>[FIN]</code></h3><p>B est d'accord et n'a plus rien de neuf. Le CLI retire la ligne et l'annonce.</p></div>
-      <div class="card"><h3>A est d'accord</h3><p>A n'a plus d'objection : il le dit et passe à la synthèse.</p></div>
-      <div class="card"><h3>Plafond atteint</h3><p>5 réponses de B par défaut, ou « en N tours ». Au dernier tour, B doit conclure : accords, désaccords, et pourquoi.</p></div>
-      <div class="card"><h3>Échec</h3><p>CLI absent, délai dépassé, erreur de B : A le dit tel quel, sans inventer de réponse.</p></div>
+      <div class="card"><h3>B writes <code>[FIN]</code></h3><p>B agrees and has nothing new to add. The CLI strips the line and reports it.</p></div>
+      <div class="card"><h3>A agrees</h3><p>A has no objection left: it says so and moves on to the synthesis.</p></div>
+      <div class="card"><h3>Cap reached</h3><p>5 replies from B by default, or "in N turns". On the last turn B must conclude: what it agrees with, what it maintains, and why.</p></div>
+      <div class="card"><h3>Failure</h3><p>Missing CLI, timeout, error from B: A reports it as is, and never makes up a reply.</p></div>
     </div>
   </div>
 </section>
 
 <section id="security">
   <div class="wrap">
-    <h2>Sécurité</h2>
+    <h2>Security</h2>
     <div class="grid">
-      <div class="card"><h3>B n'écrit jamais</h3><p>Par défaut, B tourne dans un dossier vide et temporaire, avec ses outils coupés quand son CLI le permet, en mode plan ou bac à sable sinon.</p></div>
-      <div class="card"><h3>Lecture seulement sur demande</h3><p>Avec <code>--read</code>, B peut lire le dossier courant, sans jamais pouvoir y écrire.</p></div>
-      <div class="card"><h3>Secrets masqués</h3><p>Clés d'API, jetons, clés privées et valeurs de type <code>password=</code> deviennent <code>[REDACTED]</code> avant l'envoi, et leur nombre est affiché.</p></div>
-      <div class="card"><h3>Tout reste chez vous</h3><p>Chaque échange est enregistré en Markdown dans <code>~/.local/share/invokation/</code>.</p></div>
+      <div class="card"><h3>B never writes</h3><p>By default B runs in an empty temporary folder, with its tools off when its CLI allows it, in plan or sandbox mode otherwise.</p></div>
+      <div class="card"><h3>Read access only on request</h3><p>With <code>--read</code>, B may read the current folder, and can never write to it.</p></div>
+      <div class="card"><h3>Secrets masked</h3><p>API keys, tokens, private keys and <code>password=</code>-style values become <code>[REDACTED]</code> before anything is sent, and their count is shown.</p></div>
+      <div class="card"><h3>Everything stays with you</h3><p>Each exchange is saved as Markdown in <code>~/.local/share/invokation/</code>.</p></div>
     </div>
   </div>
 </section>
 
 <section id="install">
   <div class="wrap">
-    <h2>Installation</h2>
-    <p class="lead">Python 3.12 ou plus, bibliothèque standard uniquement. Le CLI de B doit être installé et connecté.</p>
-<pre class="block"><span class="c"># cloner le dépôt</span>
+    <h2>Install</h2>
+    <p class="lead">Python 3.12 or later, standard library only. B's CLI must be installed and logged in.</p>
+<pre class="block"><span class="c"># clone the repository</span>
 git clone https://github.com/mzstart/invokation.git && cd invokation
 
 <span class="c"># Claude Code</span>
@@ -234,14 +234,14 @@ ln -s "$PWD/skill" ~/.claude/skills/invokation
 <span class="c"># Antigravity (agy)</span>
 ln -s "$PWD/skill" ~/.gemini/config/skills/invokation
 
-<span class="c"># vérifier les IA B disponibles</span>
+<span class="c"># list the available B backends</span>
 python3 skill/invokation backends</pre>
-    <p class="note">B par défaut : <code>agy</code>, ou la variable <code>INVOKATION_BACKEND</code>. Vous pouvez ajouter votre propre IA B dans <code>~/.config/invokation/backends.json</code>. Tous les détails sont dans le <a href="https://github.com/mzstart/invokation#readme">README</a>.</p>
+    <p class="note">Default B: <code>agy</code>, or the <code>INVOKATION_BACKEND</code> variable. You can add your own AI B in <code>~/.config/invokation/backends.json</code>. Full details in the <a href="https://github.com/mzstart/invokation#readme">README</a>.</p>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">invokation, un skill pour Claude Code, Antigravity et toute IA capable de lancer une commande. <a href="https://github.com/mzstart/invokation">Code source</a>.</div>
+  <div class="wrap">invokation, a skill for Claude Code, Antigravity and any AI that can run a command. <a href="https://github.com/mzstart/invokation">Source code</a>, MIT license.</div>
 </footer>
 
 <script>
@@ -249,119 +249,118 @@ python3 skill/invokation backends</pre>
   "use strict";
 
   const HEAD = {
-    participate: "Tu es l'IA B. On te fait intervenir dans une conversation entre un utilisateur et une autre IA, l'IA A. Lis la conversation ci-dessous, puis réponds au message que A t'adresse à la fin.\n\nApporte ton propre point de vue : complète, nuance ou contredis ce qui a été dit quand c'est justifié. […]",
-    debate: "Tu es l'IA B. On te fait intervenir dans une conversation entre un utilisateur et une autre IA, l'IA A, pour débattre. Lis la conversation ci-dessous, puis la position que A défend dans son message à la fin.\n\nDébats sérieusement : reconnais ce qui est juste, mais cherche les points faibles […]",
-    arbitrate: "Tu es l'IA B. On te fait intervenir dans une conversation entre un utilisateur et une autre IA, l'IA A, pour trancher une question. […]\n\nExamine les options et les arguments en présence […]. Termine par une ligne qui commence par « Verdict : » […]",
-    verify: "Tu es l'IA B. On te fait intervenir dans une conversation entre un utilisateur et une autre IA, l'IA A, pour vérifier une réponse de A. Par défaut, vérifie la dernière réponse de A […]\n\nCommence ta réponse par une de ces trois lignes : « Verdict : correct », « Verdict : partiellement correct » ou « Verdict : incorrect ». […]"
+    participate: "You are AI B. You are being brought into a conversation between a user and another AI, AI A. Read the conversation below, then answer the message A addresses to you at the end.\n\nBring your own point of view: add to, qualify or contradict what was said when it is justified. […]",
+    debate: "You are AI B. You are being brought into a conversation between a user and another AI, AI A, to debate. Read the conversation below, then the position A defends in its message at the end.\n\nDebate seriously: acknowledge what is right, but look for the weak points […]",
+    arbitrate: "You are AI B. You are being brought into a conversation between a user and another AI, AI A, to settle a question. […]\n\nWeigh the options and arguments at hand […]. End with a line that starts with \"Verdict:\" […]",
+    verify: "You are AI B. You are being brought into a conversation between a user and another AI, AI A, to check an answer from A. By default, check A's last answer […]\n\nStart your reply with one of these three lines: \"Verdict: correct\", \"Verdict: partially correct\" or \"Verdict: incorrect\". […]"
   };
-  const DIALOGUE = "A pourra te répondre, et le dialogue continuera. Si tu es d'accord avec A et que tu n'as plus rien de neuf à apporter, termine ta réponse par une ligne qui contient seulement `[FIN]`.";
-  const FINAL = "C'est ton dernier tour dans cet échange. Réponds au dernier message de A, puis conclus : dis clairement sur quels points tu es d'accord avec A, sur quels points tu maintiens ta position, et pourquoi.";
+  const DIALOGUE = "A may answer you, and the dialogue will go on. If you agree with A and have nothing new to add, end your reply with a line that contains only `[FIN]`.";
+  const FINAL = "This is your last turn in this exchange. Answer A's last message, then conclude: say clearly which points you agree with A on, which points you maintain, and why.";
 
   // Each scenario: the conversation before /invokation (what B reads), then the steps shown in the chat.
   const SCENARIOS = [
     {
-      id: "participate", label: "Participer", host: "Claude Code", b: "agy", mode: "participate", max: 5,
-      desc: "<strong>Claude Code invite agy.</strong> L'utilisateur pense qu'une liste Python vide vaut True. Sans mode précisé, agy participe. Il est d'accord et le signale avec <code>[FIN]</code>.",
+      id: "participate", label: "Take part", host: "Claude Code", b: "agy", mode: "participate", max: 5,
+      desc: "<strong>Claude Code brings in agy.</strong> The user thinks an empty Python list is True. With no mode given, agy takes part. It agrees, and signals it with <code>[FIN]</code>.",
       convo: [
-        ["user", "Je pense qu'une liste Python vide est évaluée à True dans un if, puisque la liste existe."],
-        ["a", "Non : une liste vide est « falsy ». `if []:` n'exécute pas son bloc. C'est la longueur qui compte, pas l'existence de l'objet."]
+        ["user", "I think an empty Python list evaluates to True in an if, since the list exists."],
+        ["a", "No: an empty list is \"falsy\". `if []:` does not run its block. What counts is the length, not whether the object exists."]
       ],
       steps: [
         { t: "user", text: "/invokation agy" },
-        { t: "a", text: "J'invite agy à donner son avis (mode par défaut : participer)." },
-        { t: "atob", text: "L'utilisateur pense qu'une liste vide vaut True dans un `if`, parce qu'elle existe. Je lui ai répondu que non. Qu'en penses-tu ?" },
+        { t: "a", text: "I'm asking agy for its view (default mode: participate)." },
+        { t: "atob", text: "The user thinks an empty list is True in an `if`, because it exists. I told them it is not. What do you think?" },
         { t: "run", args: "--mode participate --backend agy --message-file message.md", file: "20261216-214500-participate-agy.md", secrets: 0 },
-        { t: "b", fin: true, text: "Je rejoins A : `bool([])` vaut `False`. Python évalue un objet avec `__bool__`, ou à défaut `__len__`, et une liste de longueur 0 est fausse.\n\nUne nuance utile : `if ma_liste:` répond à « la liste a-t-elle des éléments ? ». Pour savoir si la variable a une valeur, c'est `if ma_liste is not None:`. Ce sont deux questions différentes." },
-        { t: "synth", text: "agy confirme : une liste vide est fausse dans un `if`. Il ajoute une distinction utile entre « vide » (`if not ma_liste`) et « absente » (`if ma_liste is None`). Aucun désaccord." }
+        { t: "b", fin: true, text: "I agree with A: `bool([])` is `False`. Python evaluates an object with `__bool__`, or failing that `__len__`, and a list of length 0 is false.\n\nOne useful nuance: `if my_list:` answers \"does the list have items?\". To know whether the variable has a value at all, use `if my_list is not None:`. Those are two different questions." },
+        { t: "synth", text: "agy confirms: an empty list is false in an `if`. It adds a useful distinction between \"empty\" (`if not my_list`) and \"missing\" (`if my_list is None`). No disagreement." }
       ]
     },
     {
-      id: "debate", label: "Débattre en 3 tours", host: "Antigravity (agy)", b: "claude", mode: "debate", max: 3, account: true,
-      desc: "<strong>agy invite Claude pour un débat en 3 tours.</strong> Hors de Claude Code, A rédige lui-même un compte rendu de la conversation (<code>--context</code>). Au 3<sup>e</sup> tour, le CLI demande à B de conclure.",
+      id: "debate", label: "Debate in 3 turns", host: "Antigravity (agy)", b: "claude", mode: "debate", max: 3, account: true,
+      desc: "<strong>agy brings in Claude for a 3-turn debate.</strong> Outside Claude Code, A writes its own account of the conversation (<code>--context</code>). On turn 3, the CLI tells B to conclude.",
       convo: [
-        ["account", "L'utilisateur soutient que les tabulations sont meilleures que les espaces pour indenter du Python. A défend cette position : un caractère par niveau, largeur réglable par chacun, meilleure accessibilité."]
+        ["account", "The user argues that tabs are better than spaces for indenting Python. A defends that position: one character per level, a width each person can set, better accessibility."]
       ],
       steps: [
-        { t: "user", text: "/invokation claude débattre en 3 tours : les tabulations sont meilleures que les espaces pour indenter du Python." },
-        { t: "a", text: "Je ne suis pas dans Claude Code : je rédige un compte rendu de notre conversation et je le passe avec `--context`. Plafond : 3 tours." },
-        { t: "atob", text: "Je défends les tabulations : un caractère égale un niveau, chacun règle la largeur affichée, et c'est plus accessible pour les personnes malvoyantes qui ont besoin d'une indentation large." },
+        { t: "user", text: "/invokation claude debate in 3 turns: tabs are better than spaces for indenting Python." },
+        { t: "a", text: "I'm not in Claude Code: I write an account of our conversation and pass it with `--context`. Cap: 3 turns." },
+        { t: "atob", text: "I defend tabs: one character equals one level, everyone sets the displayed width, and it is more accessible for visually impaired people who need wide indentation." },
         { t: "run", args: "--mode debate --backend claude --max-turns 3 --context context.md --message-file message_1.md", file: "20261216-215159-debate-claude.md", secrets: 0 },
-        { t: "b", text: "L'argument d'accessibilité est solide, je le reconnais. Mais en Python, l'indentation fait partie de la syntaxe : la PEP 8 recommande 4 espaces, Python 3 refuse un mélange ambigu (`TabError`), et les formateurs courants (Black, Ruff) produisent des espaces. Sur un projet partagé, aller contre l'écosystème a un coût réel." },
-        { t: "atob", text: "Le `TabError` ne gêne pas un projet qui utilise les tabulations de façon cohérente. Et un `.editorconfig` impose le choix à toute l'équipe." },
+        { t: "b", text: "The accessibility argument is strong, I grant that. But in Python, indentation is part of the syntax: PEP 8 recommends 4 spaces, Python 3 rejects ambiguous mixing (`TabError`), and the common formatters (Black, Ruff) output spaces. On a shared project, going against the ecosystem has a real cost." },
+        { t: "atob", text: "`TabError` does not bother a project that uses tabs consistently. And an `.editorconfig` enforces the choice for the whole team." },
         { t: "run", args: "--mode debate --backend claude --max-turns 3 --context context.md --continue ~/.local/share/invokation/20261216-215159-debate-claude.md --message-file message_2.md", file: "20261216-215159-debate-claude.md", secrets: 0 },
-        { t: "b", text: "D'accord : la cohérence compte plus que le caractère choisi, et `.editorconfig` règle la question des éditeurs. Reste que les contributions extérieures, le code copié depuis la documentation et les outils de revue supposent des espaces. Les tabulations créent de la friction à chaque frontière du projet." },
-        { t: "atob", text: "Je concède pour les projets ouverts. Je maintiens que pour un projet personnel, ou une équipe qui en a besoin pour l'accessibilité, les tabulations restent un bon choix." },
+        { t: "b", text: "Agreed: consistency matters more than the character chosen, and `.editorconfig` settles the editor question. Still, outside contributions, code copied from documentation and review tools all assume spaces. Tabs create friction at every boundary of the project." },
+        { t: "atob", text: "I concede for open projects. I maintain that for a personal project, or a team that needs it for accessibility, tabs remain a good choice." },
         { t: "run", args: "--mode debate --backend claude --max-turns 3 --context context.md --continue ~/.local/share/invokation/20261216-215159-debate-claude.md --message-file message_3.md", file: "20261216-215159-debate-claude.md", secrets: 0 },
-        { t: "b", text: "Dernier tour, je conclus.\n\n**D'accord avec A :** l'accessibilité est un vrai argument, et la cohérence au sein d'un projet compte plus que le caractère choisi.\n\n**Je maintiens :** pour du Python partagé ou publié, les espaces restent le meilleur choix par défaut, parce que tout l'écosystème les suppose.\n\n**Pourquoi :** le coût des tabulations se paie aux frontières du projet, pas à l'intérieur." },
-        { t: "synth", text: "Après 3 tours, nous sommes d'accord sur l'accessibilité et sur la primauté de la cohérence. Désaccord restant : Claude préfère les espaces par défaut pour du code partagé, et je garde les tabulations comme option légitime pour un projet personnel. Échange enregistré dans `20261216-215159-debate-claude.md`." }
+        { t: "b", text: "Last turn, I'll conclude.\n\n**Agree with A:** accessibility is a real argument, and consistency within a project matters more than the character chosen.\n\n**I maintain:** for shared or published Python, spaces remain the best default, because the whole ecosystem assumes them.\n\n**Why:** the cost of tabs is paid at the project's boundaries, not inside it." },
+        { t: "synth", text: "After 3 turns, we agree on accessibility and on consistency coming first. Remaining disagreement: Claude prefers spaces by default for shared code, and I keep tabs as a legitimate option for a personal project. Exchange saved in `20261216-215159-debate-claude.md`." }
       ]
     },
     {
-      id: "arbitrate", label: "Trancher", host: "Claude Code", b: "agy", mode: "arbitrate", max: 5,
-      desc: "<strong>Claude Code demande à agy de trancher.</strong> SQLite ou PostgreSQL pour une petite appli ? B finit par un « Verdict : » explicite, et A se range à ses arguments.",
+      id: "arbitrate", label: "Settle", host: "Claude Code", b: "agy", mode: "arbitrate", max: 5,
+      desc: "<strong>Claude Code asks agy to settle a question.</strong> SQLite or PostgreSQL for a small app? B ends with an explicit \"Verdict:\", and A comes round to its arguments.",
       convo: [
-        ["user", "Pour notre appli de réservation (un seul serveur, une cinquantaine d'utilisateurs), on hésite entre SQLite et PostgreSQL."],
-        ["a", "Les deux tiennent la route. SQLite : aucune administration, un fichier à sauvegarder. PostgreSQL : écritures concurrentes, montée en charge, offres d'hébergement. Je pencherais pour PostgreSQL par prudence."]
+        ["user", "For our booking app (a single server, about fifty users), we're torn between SQLite and PostgreSQL."],
+        ["a", "Both are sound. SQLite: no administration, one file to back up. PostgreSQL: concurrent writes, room to scale, hosting offers. I'd lean towards PostgreSQL to be safe."]
       ],
       steps: [
-        { t: "user", text: "/invokation agy trancher" },
-        { t: "atob", text: "Tranche entre SQLite et PostgreSQL pour cette appli : un serveur, environ 50 utilisateurs, surtout des lectures, des réservations ponctuelles." },
+        { t: "user", text: "/invokation agy arbitrate" },
+        { t: "atob", text: "Settle SQLite vs PostgreSQL for this app: one server, about 50 users, mostly reads, occasional bookings." },
         { t: "run", args: "--mode arbitrate --backend agy --message-file message.md", file: "20261216-160210-arbitrate-agy.md", secrets: 0 },
-        { t: "b", fin: true, text: "À cette échelle, la concurrence en écriture n'est pas un problème : SQLite en mode WAL absorbe sans peine quelques écritures par seconde. Le vrai coût de PostgreSQL, c'est l'exploitation : un service à surveiller, à mettre à jour et à sauvegarder. PostgreSQL deviendra utile avec plusieurs serveurs d'application ou des écritures massives.\n\nVerdict : SQLite en mode WAL, avec une sauvegarde quotidienne du fichier. À revoir si l'appli passe sur plusieurs serveurs." },
-        { t: "synth", text: "agy tranche pour SQLite, et ses arguments me convainquent : ma prudence ne répondait à aucun besoin réel à cette échelle. Je retiens sa condition de bascule : plusieurs serveurs d'application, alors PostgreSQL." }
+        { t: "b", fin: true, text: "At this scale, write concurrency is not an issue: SQLite in WAL mode easily handles a few writes per second. The real cost of PostgreSQL is operations: a service to monitor, upgrade and back up. PostgreSQL becomes worth it with several application servers or heavy writes.\n\nVerdict: SQLite in WAL mode, with a daily backup of the file. Revisit if the app moves to several servers." },
+        { t: "synth", text: "agy settles on SQLite, and its arguments convince me: my caution answered no real need at this scale. I keep its switch condition: several application servers, then PostgreSQL." }
       ]
     },
     {
-      id: "verify", label: "Vérifier (même modèle)", host: "Claude Code", b: "claude", mode: "verify", max: 5,
-      desc: "<strong>Claude fait vérifier sa réponse par une autre instance de Claude.</strong> Au premier appel en mode vérifier, aucun message n'est nécessaire : B contrôle la dernière réponse de A.",
+      id: "verify", label: "Check (same model)", host: "Claude Code", b: "claude", mode: "verify", max: 5,
+      desc: "<strong>Claude has its answer checked by another Claude instance.</strong> On the first call in verify mode, no message is needed: B checks A's last answer.",
       convo: [
-        ["user", "Quelle est la capitale de l'Australie ?"],
-        ["a", "La capitale de l'Australie est Sydney."]
+        ["user", "What is the capital of Australia?"],
+        ["a", "The capital of Australia is Sydney."]
       ],
       steps: [
-        { t: "user", text: "/invokation claude vérifier" },
-        { t: "a", text: "Je fais vérifier ma dernière réponse par une autre instance de Claude." },
+        { t: "user", text: "/invokation claude verify" },
+        { t: "a", text: "I'm having my last answer checked by another Claude instance." },
         { t: "run", args: "--mode verify --backend claude", file: "20261216-160655-verify-claude.md", secrets: 0, nomsg: true },
-        { t: "b", text: "Verdict : incorrect\n\n1. Sydney est la plus grande ville d'Australie, pas sa capitale. **Correction :** la capitale est Canberra, choisie comme compromis entre Sydney et Melbourne." },
-        { t: "a", text: "B a raison, je me suis trompé. Je n'ai rien à objecter : le dialogue s'arrête là." },
-        { t: "synth", text: "Correction : la capitale de l'Australie est **Canberra**, pas Sydney. B a relevé l'erreur dès le premier tour." }
+        { t: "b", text: "Verdict: incorrect\n\n1. Sydney is Australia's largest city, not its capital. **Correction:** the capital is Canberra, chosen as a compromise between Sydney and Melbourne." },
+        { t: "a", text: "B is right, I was wrong. I have nothing to object: the dialogue stops here." },
+        { t: "synth", text: "Correction: the capital of Australia is **Canberra**, not Sydney. B caught the error on the first turn." }
       ]
     },
     {
-      id: "secrets", label: "Secrets masqués", host: "Claude Code", b: "agy", mode: "verify", max: 5,
-      desc: "<strong>Un <code>.env</code> a été collé dans le chat.</strong> Avant l'envoi, le CLI remplace le mot de passe et la clé d'API par <code>[REDACTED]</code>. Regardez le panneau de droite : agy ne les voit jamais.",
+      id: "secrets", label: "Masked secrets", host: "Claude Code", b: "agy", mode: "verify", max: 5,
+      desc: "<strong>A <code>.env</code> was pasted into the chat.</strong> Before sending, the CLI replaces the password and the API key with <code>[REDACTED]</code>. Watch the right-hand panel: agy never sees them.",
       convo: [
-        ["user", "Mon script ne trouve pas le mot de passe. Voici mon .env :\nDB_HOST=db.local\nDB_PASSWORD=Xk9pL2mQr7\nOPENAI_API_KEY=sk-proj-4f9a8b7c6d5e4f3a2b1c"],
-        ["a", "Ton `.env` est bien formé. Le problème vient sûrement du script : `load_dotenv()` doit être appelé avant de lire `os.environ[\"DB_PASSWORD\"]`."]
+        ["user", "My script can't find the password. Here is my .env:\nDB_HOST=db.local\nDB_PASSWORD=Xk9pL2mQr7\nOPENAI_API_KEY=sk-proj-4f9a8b7c6d5e4f3a2b1c"],
+        ["a", "Your `.env` is well formed. The problem is most likely in the script: `load_dotenv()` must be called before reading `os.environ[\"DB_PASSWORD\"]`."]
       ],
       steps: [
-        { t: "user", text: "/invokation agy vérifier" },
-        { t: "a", text: "Je fais vérifier ma réponse par agy. Les secrets du `.env` seront masqués avant l'envoi." },
+        { t: "user", text: "/invokation agy verify" },
+        { t: "a", text: "I'm having agy check my answer. The secrets in the `.env` will be masked before sending." },
         { t: "run", args: "--mode verify --backend agy", file: "20261216-161230-verify-agy.md", secrets: 2, nomsg: true },
-        { t: "b", text: "Verdict : correct\n\nAucun problème trouvé. Sans `load_dotenv()` avant la lecture de `os.environ`, les variables du `.env` ne sont pas chargées. Les valeurs du `.env` me sont parvenues masquées, mais elles ne sont pas nécessaires pour vérifier ce point." },
-        { t: "a", text: "Nous sommes d'accord, je m'arrête là." },
-        { t: "synth", text: "agy confirme le diagnostic : appeler `load_dotenv()` avant de lire les variables. Il n'a vu ni le mot de passe ni la clé d'API (2 secrets masqués)." }
+        { t: "b", text: "Verdict: correct\n\nNo problem found. Without `load_dotenv()` before reading `os.environ`, the variables in the `.env` are not loaded. The `.env` values reached me masked, but they are not needed to check this point." },
+        { t: "a", text: "We agree, I'll stop here." },
+        { t: "synth", text: "agy confirms the diagnosis: call `load_dotenv()` before reading the variables. It saw neither the password nor the API key (2 secrets masked)." }
       ]
     },
     {
-      id: "read", label: "Lecture du dossier", host: "Claude Code", b: "claude", mode: "verify", max: 5, read: true,
-      desc: "<strong>B a le droit de lire le dossier, en lecture seule (<code>--read</code>).</strong> Il relit le code et trouve le cas que A avait oublié, sans pouvoir rien modifier.",
+      id: "read", label: "Reading the folder", host: "Claude Code", b: "claude", mode: "verify", max: 5, read: true,
+      desc: "<strong>B is allowed to read the folder, read-only (<code>--read</code>).</strong> It reviews the code and finds the case A missed, without being able to change anything.",
       convo: [
-        ["user", "J'ai écrit `moyenne()` dans stats.py, tu peux la relire ?"],
-        ["a", "Elle a l'air correcte : elle additionne les valeurs et divise par leur nombre."]
+        ["user", "I wrote `mean()` in stats.py, can you review it?"],
+        ["a", "It looks correct: it sums the values and divides by their count."]
       ],
       steps: [
-        { t: "user", text: "/invokation claude vérifier, il peut lire le dossier" },
-        { t: "a", text: "B pourra lire le dossier courant, en lecture seule (`--read`). Il ne peut rien modifier." },
-        { t: "atob", text: "Vérifie `moyenne()` dans `stats.py`, que j'ai jugée correcte." },
+        { t: "user", text: "/invokation claude verify, it can read the folder" },
+        { t: "a", text: "B will be able to read the current folder, read-only (`--read`). It cannot change anything." },
+        { t: "atob", text: "Check `mean()` in `stats.py`, which I judged correct." },
         { t: "run", args: "--mode verify --backend claude --read --message-file message.md", file: "20261216-162001-verify-claude.md", secrets: 0 },
-        { t: "b", text: "Verdict : incorrect\n\n1. `stats.py`, ligne 4 : `return sum(valeurs) / len(valeurs)` lève `ZeroDivisionError` si la liste est vide. **Correction :** tester `if not valeurs:` et lever une `ValueError` explicite.\n2. `test_stats.py` ne couvre pas le cas de la liste vide. **Correction :** ajouter ce test." },
-        { t: "a", text: "Bien vu, je n'avais pas pensé à la liste vide. D'accord sur les deux points." },
-        { t: "synth", text: "`moyenne([])` plante. Correctif : une `ValueError` explicite, plus un test du cas vide. B a lu `stats.py` et `test_stats.py` sans rien modifier." }
+        { t: "b", text: "Verdict: incorrect\n\n1. `stats.py`, line 4: `return sum(values) / len(values)` raises `ZeroDivisionError` when the list is empty. **Correction:** test `if not values:` and raise an explicit `ValueError`.\n2. `test_stats.py` does not cover the empty list. **Correction:** add that test." },
+        { t: "a", text: "Good catch, I hadn't thought of the empty list. Agreed on both points." },
+        { t: "synth", text: "`mean([])` crashes. Fix: an explicit `ValueError`, plus a test for the empty case. B read `stats.py` and `test_stats.py` without changing anything." }
       ]
     }
   ];
-
   const $ = (id) => document.getElementById(id);
   const chat = $("chat"), playBtn = $("play"), progress = $("progress");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -383,18 +382,18 @@ python3 skill/invokation backends</pre>
     const closing = turn >= sc.max ? FINAL : DIALOGUE;
     let ctx;
     if (sc.account) {
-      ctx = "### Compte rendu de la conversation, rédigé par A\n\n" + sc.convo.map(([, t]) => t).join("\n\n");
+      ctx = "### Account of the conversation, written by A\n\n" + sc.convo.map(([, t]) => t).join("\n\n");
     } else {
-      ctx = sc.convo.map(([r, t]) => (r === "user" ? "### Utilisateur\n\n" : "### A (" + hostName() + ")\n\n") + t).join("\n\n");
+      ctx = sc.convo.map(([r, t]) => (r === "user" ? "### User\n\n" : "### A (" + hostName() + ")\n\n") + t).join("\n\n");
     }
-    const parts = [HEAD[sc.mode], "Tour " + turn + " sur " + sc.max + " au plus.\n\n" + closing,
-      "## Conversation entre l'utilisateur et l'IA A\n\n" + ctx];
+    const parts = [HEAD[sc.mode], "Turn " + turn + " of " + sc.max + " at most.\n\n" + closing,
+      "## Conversation between the user and AI A\n\n" + ctx];
     if (history.length) {
-      parts.push("## Échange précédent entre A et toi (B)\n\n" + history.map(([who, n, t]) =>
-        "### " + who + " — tour " + n + "\n\n" + (t.length > 160 ? t.slice(0, 160) + "…" : t)).join("\n\n"));
+      parts.push("## Previous exchange between A and you (B)\n\n" + history.map(([who, n, t]) =>
+        "### " + who + " — turn " + n + "\n\n" + (t.length > 160 ? t.slice(0, 160) + "…" : t)).join("\n\n"));
     }
     const msg = step.nomsg ? null : lastAtoB();
-    if (msg) parts.push("## Message de A pour toi\n\n" + msg);
+    if (msg) parts.push("## Message from A to you\n\n" + msg);
     return redact(parts.join("\n\n"));
   }
 
@@ -407,7 +406,7 @@ python3 skill/invokation backends</pre>
     return esc(text)
       .replace(/\[REDACTED\]/g, '<span class="hl-mask">[REDACTED]</span>')
       .replace(/^(#{2,3} .*)$/gm, '<span class="hl-head">$1</span>')
-      .replace(/^(Tour \d+ sur \d+ au plus\.)$/m, '<span class="hl-turn">$1</span>');
+      .replace(/^(Turn \d+ of \d+ at most\.)$/m, '<span class="hl-turn">$1</span>');
   }
 
   function add(el) {
@@ -432,7 +431,7 @@ python3 skill/invokation backends</pre>
   function render(step) {
     const hostLabel = "A · " + (sc.account ? "agy" : "Claude Code");
     switch (step.t) {
-      case "user": bubble("user", "Vous", md(step.text)); break;
+      case "user": bubble("user", "You", md(step.text)); break;
       case "a": bubble("a", hostLabel, md(step.text)); break;
       case "atob": {
         bubble("atob", "A → B (" + sc.b + ")", md(step.text));
@@ -441,22 +440,22 @@ python3 skill/invokation backends</pre>
       }
       case "run": {
         const cmd = "python3 skill/invokation ask " + step.args;
-        $("cmd").textContent = "$ " + cmd + (sc.read ? "\n\n# B (claude) n'a que Read, Grep et Glob : aucune écriture." : "");
+        $("cmd").textContent = "$ " + cmd + (sc.read ? "\n\n# B (claude) only has Read, Grep and Glob: no writing." : "");
         $("prompt").innerHTML = highlight(buildPrompt(step));
         term('<span class="cmd">$ invokation ask ' + esc(step.args.replace(/~\/\.local\/share\/invokation\//, "…/")) + "</span>");
         break;
       }
       case "b": {
-        const head = "[invokation] backend : " + sc.b + " · modèle : - · mode : " + sc.mode + " · " + lastRun().secrets + " secret(s) masqué(s) · tour " + turn + "/" + sc.max +
-          "\n[invokation] échange : ~/.local/share/invokation/" + lastRun().file +
-          (step.fin ? '\n<span class="fin">[invokation] B a mis fin au dialogue ([FIN]).</span>' : "");
+        const head = "[invokation] backend: " + sc.b + " · model: - · mode: " + sc.mode + " · " + lastRun().secrets + " secret(s) masked · turn " + turn + "/" + sc.max +
+          "\n[invokation] exchange: ~/.local/share/invokation/" + lastRun().file +
+          (step.fin ? '\n<span class="fin">[invokation] B ended the dialogue ([FIN]).</span>' : "");
         term(head);
-        bubble("b", "B (" + sc.b + " · tour " + turn + "/" + sc.max + ")", md(step.text));
+        bubble("b", "B (" + sc.b + " · turn " + turn + "/" + sc.max + ")", md(step.text));
         history.push(["B", turn, step.text]);
         turn += 1;
         break;
       }
-      case "synth": bubble("synth", "Synthèse de A", md(step.text)); break;
+      case "synth": bubble("synth", "A's synthesis", md(step.text)); break;
     }
   }
 
@@ -466,7 +465,7 @@ python3 skill/invokation backends</pre>
   }
 
   function updateProgress() {
-    progress.textContent = "Étape " + Math.min(i, sc.steps.length) + " / " + sc.steps.length;
+    progress.textContent = "Step " + Math.min(i, sc.steps.length) + " / " + sc.steps.length;
     $("next").disabled = i >= sc.steps.length;
   }
 
@@ -474,9 +473,9 @@ python3 skill/invokation backends</pre>
     stop();
     const d = document.createElement("div");
     d.className = "end";
-    d.textContent = "Fin du scénario.";
+    d.textContent = "End of scenario.";
     add(d);
-    playBtn.textContent = "↺ Rejouer";
+    playBtn.textContent = "↺ Replay";
   }
 
   function step() {
@@ -511,7 +510,7 @@ python3 skill/invokation backends</pre>
       if (s.t === "b" && !reduced) {
         const t = document.createElement("div");
         t.className = "typing";
-        t.textContent = sc.b + " écrit";
+        t.textContent = sc.b + " is typing";
         add(t);
         timer = setTimeout(() => { step(); schedule(); }, 1400 / speed());
       } else {
@@ -531,7 +530,7 @@ python3 skill/invokation backends</pre>
   function stop() {
     playing = false;
     clearTimeout(timer);
-    playBtn.textContent = "▶ Lecture";
+    playBtn.textContent = "▶ Play";
   }
 
   function reset() {
@@ -539,13 +538,13 @@ python3 skill/invokation backends</pre>
     removeTyping();
     chat.innerHTML = "";
     i = 0; turn = 1; history = [];
-    $("cmd").textContent = "Aucune pour l'instant.";
-    $("prompt").textContent = "Rien n'a encore été envoyé à B.";
-    $("host").textContent = sc.host + " · IA A";
+    $("cmd").textContent = "None yet.";
+    $("prompt").textContent = "Nothing has been sent to B yet.";
+    $("host").textContent = sc.host + " · AI A";
     sc.convo.forEach(([role, text]) => {
-      if (role === "user") bubble("user", "Vous", md(text));
+      if (role === "user") bubble("user", "You", md(text));
       else if (role === "a") bubble("a", "A · " + sc.host, md(text));
-      else bubble("a", "A · " + sc.host, md("Nous discutons de ce sujet : " + text));
+      else bubble("a", "A · " + sc.host, md("We are discussing this: " + text));
     });
     const sep = document.createElement("div");
     sep.className = "end";
